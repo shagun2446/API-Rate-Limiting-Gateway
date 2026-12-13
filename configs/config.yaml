@@ -1,0 +1,23 @@
+server:
+  host: "0.0.0.0"
+  port: "8080"
+  read_timeout: "10s"
+  write_timeout: "10s"
+  backend_url: "https://httpbin.org"
+
+postgres:
+  host: "localhost"
+  port: "5433"
+  user: "postgres"
+  password: ""
+  database: "rate_limiter"
+  ssl_mode: "disable"
+redis:
+  host: "localhost"
+  port: "6379"
+  password: ""
+  db: 0
+
+rate_limit:
+  default_capacity: 10
+  default_refill_rate: 1
