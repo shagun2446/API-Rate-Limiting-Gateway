@@ -53,49 +53,53 @@ func LoadConfig(path string) (*Config, error) {
 	if err := yaml.Unmarshal(data, &cfg); err != nil {
 		return nil, fmt.Errorf("failed to parse config: %w", err)
 	}
+	// Server environment overrides.
+	if value := os.Getenv("PORT"); value != "" {
+		cfg.Server.Port = value
+	}
 
 	// PostgreSQL environment overrides.
-if value := os.Getenv("POSTGRES_HOST"); value != "" {
-    cfg.Postgres.Host = value
-}
+	if value := os.Getenv("POSTGRES_HOST"); value != "" {
+		cfg.Postgres.Host = value
+	}
 
-if value := os.Getenv("POSTGRES_PORT"); value != "" {
-    cfg.Postgres.Port = value
-}
+	if value := os.Getenv("POSTGRES_PORT"); value != "" {
+		cfg.Postgres.Port = value
+	}
 
-if value := os.Getenv("POSTGRES_USER"); value != "" {
-    cfg.Postgres.User = value
-}
+	if value := os.Getenv("POSTGRES_USER"); value != "" {
+		cfg.Postgres.User = value
+	}
 
-if value := os.Getenv("POSTGRES_PASSWORD"); value != "" {
-    cfg.Postgres.Password = value
-}
+	if value := os.Getenv("POSTGRES_PASSWORD"); value != "" {
+		cfg.Postgres.Password = value
+	}
 
-if value := os.Getenv("POSTGRES_DB"); value != "" {
-    cfg.Postgres.Database = value
-}
+	if value := os.Getenv("POSTGRES_DB"); value != "" {
+		cfg.Postgres.Database = value
+	}
 
-// Redis environment overrides.
-if value := os.Getenv("REDIS_HOST"); value != "" {
-    cfg.Redis.Host = value
-}
+	// Redis environment overrides.
+	if value := os.Getenv("REDIS_HOST"); value != "" {
+		cfg.Redis.Host = value
+	}
 
-if value := os.Getenv("REDIS_PORT"); value != "" {
-    cfg.Redis.Port = value
-}
+	if value := os.Getenv("REDIS_PORT"); value != "" {
+		cfg.Redis.Port = value
+	}
 
-if value := os.Getenv("REDIS_PASSWORD"); value != "" {
-    cfg.Redis.Password = value
-}
+	if value := os.Getenv("REDIS_PASSWORD"); value != "" {
+		cfg.Redis.Password = value
+	}
 
-if value := os.Getenv("REDIS_DB"); value != "" {
-    db, err := strconv.Atoi(value)
-    if err != nil {
-        return nil, fmt.Errorf("invalid REDIS_DB: %w", err)
-    }
+	if value := os.Getenv("REDIS_DB"); value != "" {
+		db, err := strconv.Atoi(value)
+		if err != nil {
+			return nil, fmt.Errorf("invalid REDIS_DB: %w", err)
+		}
 
-    cfg.Redis.DB = db
-}
+		cfg.Redis.DB = db
+	}
 
 	if err := cfg.Validate(); err != nil {
 		return nil, fmt.Errorf("invalid configuration: %w", err)
