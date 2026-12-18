@@ -19,6 +19,7 @@ type Client struct {
 	PlanID            int
 	PlanName          string
 	RequestsPerMinute int
+	IsActive          bool
 }
 
 // GenerateAPIKey generates a secure random API key.
@@ -236,17 +237,18 @@ func RotateAPIKey(
 func ListClients(ctx context.Context, db *pgxpool.Pool) ([]Client, error) {
 
 	rows, err := db.Query(ctx, `
-		SELECT
-			c.id,
-			c.name,
-			c.email,
-			p.id,
-			p.name,
-			p.requests_per_minute
-		FROM clients c
-		JOIN plans p ON c.plan_id = p.id
-		ORDER BY c.id
-	`)
+    SELECT
+        c.id,
+        c.name,
+        c.email,
+        p.id,
+        p.name,
+        p.requests_per_minute,
+        c.is_active
+    FROM clients c
+    JOIN plans p ON c.plan_id = p.id
+    ORDER BY c.id
+`)
 	if err != nil {
 		return nil, fmt.Errorf("failed to list clients: %w", err)
 	}
@@ -264,6 +266,7 @@ func ListClients(ctx context.Context, db *pgxpool.Pool) ([]Client, error) {
 			&client.PlanID,
 			&client.PlanName,
 			&client.RequestsPerMinute,
+			&client.IsActive,
 		)
 
 		if err != nil {
